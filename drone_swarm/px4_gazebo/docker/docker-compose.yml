@@ -1,0 +1,23 @@
+services:
+  px4-swarm:
+    build:
+      context: ../..
+      dockerfile: px4_gazebo/docker/Dockerfile.px4_gazebo
+    environment:
+      - DISPLAY=:1
+      - NUM_DRONES=7
+      - SWARM_MODE=mapping
+    ports:
+      - "6080:6080"
+      - "14540-14550:14540-14550/udp"
+      - "14580-14590:14580-14590/udp"
+    command: >
+      bash -lc "
+        Xvfb :1 -screen 0 1440x900x24 &
+        fluxbox -display :1 &
+        x11vnc -display :1 -forever -shared -nopw -rfbport 5900 &
+        websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
+        /ws/drone_swarm/px4_gazebo/scripts/px4_sitl_multi.sh $${NUM_DRONES} &
+        sleep 16 &&
+        python3 /ws/drone_swarm/px4_gazebo/scripts/run_px4_swarm_bridge.py --num-drones $${NUM_DRONES} --mode $${SWARM_MODE} --use-pymavlink
+      "

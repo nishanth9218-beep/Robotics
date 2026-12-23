@@ -1,0 +1,9 @@
+<library path="amr_hardware_cpp">
+  <class name="amr_hardware_cpp/DiffDriveSystemHardware"
+         type="amr_hardware_cpp::DiffDriveSystemHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Custom C++ ros2_control SystemInterface for differential-drive warehouse AMRs over USB-UART or loopback.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,214 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="warehouse_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="warehouse_overhead_light">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 12 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground Plane -->
+    <model name="warehouse_floor">
+      <static>true</static>
+      <link name="floor_link">
+        <collision name="floor_collision">
+          <geometry><plane><normal>0 0 1</normal><size>24 20</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="floor_visual">
+          <geometry><plane><normal>0 0 1</normal><size>24 20</size></plane></geometry>
+          <material>
+            <ambient>0.38 0.40 0.42 1</ambient>
+            <diffuse>0.42 0.44 0.46 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Perimeter Walls (20m x 16m interior: x in [-10,10], y in [-8,8]) -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 8.1 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.4 0.2 2.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.4 0.2 2.0</size></box></geometry>
+          <material><ambient>0.6 0.62 0.65 1</ambient><diffuse>0.7 0.72 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -8.1 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>20.4 0.2 2.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>20.4 0.2 2.0</size></box></geometry>
+          <material><ambient>0.6 0.62 0.65 1</ambient><diffuse>0.7 0.72 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>10.1 0 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 16.0 2.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 16.0 2.0</size></box></geometry>
+          <material><ambient>0.6 0.62 0.65 1</ambient><diffuse>0.7 0.72 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-10.1 0 1.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 16.0 2.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 16.0 2.0</size></box></geometry>
+          <material><ambient>0.6 0.62 0.65 1</ambient><diffuse>0.7 0.72 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Warehouse Storage Racks (Left & Right Banks creating clear 2.4m+ aisles) -->
+    <!-- West Rack Bank (x = -3.0) -->
+    <model name="rack_west_north">
+      <static>true</static>
+      <pose>-3.0 4.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_west_mid">
+      <static>true</static>
+      <pose>-3.0 0.0 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_west_south">
+      <static>true</static>
+      <pose>-3.0 -4.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East Rack Bank (x = +3.5) -->
+    <model name="rack_east_north">
+      <static>true</static>
+      <pose>3.5 4.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_east_mid">
+      <static>true</static>
+      <pose>3.5 0.0 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="rack_east_south">
+      <static>true</static>
+      <pose>3.5 -4.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.6 1.0 1.8</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.6 1.0 1.8</size></box></geometry>
+          <material><ambient>0.15 0.32 0.55 1</ambient><diffuse>0.20 0.42 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Static Pallet Obstacles for Asymmetric Scan-Matching Features -->
+    <model name="pallet_alpha">
+      <static>true</static>
+      <pose>-7.5 6.0 0.3 0 0 0.2</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.1 0.9 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.1 0.9 0.6</size></box></geometry>
+          <material><ambient>0.55 0.38 0.20 1</ambient><diffuse>0.65 0.45 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pallet_beta">
+      <static>true</static>
+      <pose>7.8 -5.8 0.3 0 0 -0.35</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.1 0.9 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.1 0.9 0.6</size></box></geometry>
+          <material><ambient>0.55 0.38 0.20 1</ambient><diffuse>0.65 0.45 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dynamic Moving Obstacle 1: Central Cross-Aisle Cart (x=0.25, patrols Y) -->
+    <model name="dynamic_cart_1">
+      <pose>0.25 -3.5 0.32 0 0 1.5708</pose>
+      <link name="cart_link">
+        <inertial>
+          <mass>40.0</mass>
+          <inertia><ixx>2.5</ixx><iyy>2.5</iyy><izz>2.5</izz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.65 0.48 0.60</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.65 0.48 0.60</size></box></geometry>
+          <material><ambient>0.9 0.75 0.05 1</ambient><diffuse>0.95 0.80 0.10 1</diffuse></material>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/model/dynamic_cart_1/cmd_vel</topic>
+      </plugin>
+    </model>
+
+    <!-- Dynamic Moving Obstacle 2: East Aisle Patrol Cart (y=2.25, patrols X) -->
+    <model name="dynamic_cart_2">
+      <pose>0.5 2.25 0.32 0 0 0</pose>
+      <link name="cart_link">
+        <inertial>
+          <mass>40.0</mass>
+          <inertia><ixx>2.5</ixx><iyy>2.5</iyy><izz>2.5</izz></inertia>
+        </inertial>
+        <collision name="col">
+          <geometry><box><size>0.65 0.48 0.60</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.65 0.48 0.60</size></box></geometry>
+          <material><ambient>0.85 0.20 0.15 1</ambient><diffuse>0.92 0.25 0.18 1</diffuse></material>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/model/dynamic_cart_2/cmd_vel</topic>
+      </plugin>
+    </model>
+  </world>
+</sdf>

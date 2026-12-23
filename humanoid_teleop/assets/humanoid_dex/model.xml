@@ -1,0 +1,593 @@
+<mujoco model="humanoid_dex">
+  <compiler angle="radian" autolimits="true"/>
+
+  <default>
+    <default class="humanoid_dex">
+      <joint damping="1.0" armature="0.01" frictionloss="0.05"/>
+      <default class="visual">
+        <geom group="2" contype="0" conaffinity="0" density="0" mass="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4"
+              friction="0.9 0.02 0.005" solref="0.005 1"
+              solimp="0.95 0.99 0.001" rgba="0.20 0.75 0.35 0.45"/>
+      </default>
+      <default class="foot_collision">
+        <geom group="3" contype="1" conaffinity="1" condim="6"
+              friction="1.15 0.02 0.01" solref="0.004 1"
+              solimp="0.95 0.99 0.001" rgba="0.90 0.80 0.15 0.50"/>
+      </default>
+      <default class="finger_collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4"
+              friction="1.0 0.03 0.005" solref="0.004 1"
+              solimp="0.95 0.99 0.001" rgba="0.95 0.55 0.15 0.45"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="armor_slate" rgba="0.22 0.25 0.30 1.0" metallic="0.55" roughness="0.35"/>
+    <material name="armor_dark" rgba="0.11 0.12 0.15 1.0" metallic="0.35" roughness="0.50"/>
+    <material name="joint_accent" rgba="0.88 0.45 0.14 1.0" metallic="0.70" roughness="0.28"/>
+    <material name="hand_titanium" rgba="0.58 0.62 0.67 1.0" metallic="0.80" roughness="0.25"/>
+    <material name="rubber_sole" rgba="0.08 0.09 0.10 1.0" metallic="0.05" roughness="0.85"/>
+    <material name="visor_glass" rgba="0.06 0.18 0.28 1.0" metallic="0.90" roughness="0.10"/>
+  </asset>
+
+  <worldbody>
+    <!-- Root body: semantic name, zero transform, NO freejoint -->
+    <body name="pelvis" childclass="humanoid_dex">
+      <geom name="pelvis_vis" class="visual" type="box" pos="0 0 0.010"
+            size="0.075 0.115 0.065" material="armor_dark"/>
+      <geom name="pelvis_col" class="collision" type="box" pos="0 0 0.010"
+            size="0.075 0.115 0.065" mass="7.8"/>
+      <site name="pelvis_site" group="4" type="sphere" pos="0 0 0"
+            size="0.025" rgba="0.15 0.80 0.85 0.35"/>
+
+      <!-- LEFT LEG (6 DoF) -->
+      <body name="left_thigh" pos="0 0.100 -0.050">
+        <joint name="left_hip_yaw" type="hinge" axis="0 0 1" range="-0.55 0.55"
+               damping="3.0" armature="0.03" frictionloss="0.2"/>
+        <joint name="left_hip_roll" type="hinge" axis="1 0 0" range="-0.45 0.45"
+               damping="3.5" armature="0.03" frictionloss="0.2"/>
+        <joint name="left_hip_pitch" type="hinge" axis="0 1 0" range="-1.85 1.15"
+               damping="4.0" armature="0.04" frictionloss="0.25"/>
+        <geom name="left_hip_vis" class="visual" type="sphere" pos="0 0 0" size="0.062" material="joint_accent"/>
+        <geom name="left_thigh_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.38"
+              size="0.058" material="armor_dark"/>
+        <geom name="left_thigh_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.38"
+              size="0.058" mass="6.2"/>
+
+        <body name="left_shin" pos="0 0 -0.400">
+          <joint name="left_knee_pitch" type="hinge" axis="0 1 0" range="0.0 2.30"
+                 damping="3.5" armature="0.035" frictionloss="0.2"/>
+          <geom name="left_knee_vis" class="visual" type="cylinder" pos="0 0 0"
+                quat="0.707107 0.707107 0 0" size="0.046 0.038" material="joint_accent"/>
+          <geom name="left_shin_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.37"
+                size="0.046" material="armor_slate"/>
+          <geom name="left_shin_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.37"
+                size="0.046" mass="3.8"/>
+
+          <body name="left_foot" pos="0 0 -0.400">
+            <joint name="left_ankle_pitch" type="hinge" axis="0 1 0" range="-0.85 0.85"
+                   damping="2.0" armature="0.015" frictionloss="0.1"/>
+            <joint name="left_ankle_roll" type="hinge" axis="1 0 0" range="-0.45 0.45"
+                   damping="1.5" armature="0.012" frictionloss="0.1"/>
+            <geom name="left_ankle_vis" class="visual" type="sphere" pos="0 0 0" size="0.036" material="joint_accent"/>
+            <geom name="left_foot_vis" class="visual" type="box" pos="0.045 0 -0.028"
+                  size="0.115 0.052 0.022" material="rubber_sole"/>
+            <geom name="left_foot_col" class="foot_collision" type="box" pos="0.045 0 -0.028"
+                  size="0.115 0.052 0.022" mass="1.35"/>
+            <site name="left_foot_sole_site" group="4" type="box" pos="0.045 0 -0.050"
+                  size="0.110 0.048 0.004" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="left_foot_toe_in" group="4" type="sphere" pos="0.155 -0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="left_foot_toe_out" group="4" type="sphere" pos="0.155 0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="left_foot_heel_in" group="4" type="sphere" pos="-0.065 -0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="left_foot_heel_out" group="4" type="sphere" pos="-0.065 0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- RIGHT LEG (6 DoF) -->
+      <body name="right_thigh" pos="0 -0.100 -0.050">
+        <joint name="right_hip_yaw" type="hinge" axis="0 0 1" range="-0.55 0.55"
+               damping="3.0" armature="0.03" frictionloss="0.2"/>
+        <joint name="right_hip_roll" type="hinge" axis="1 0 0" range="-0.45 0.45"
+               damping="3.5" armature="0.03" frictionloss="0.2"/>
+        <joint name="right_hip_pitch" type="hinge" axis="0 1 0" range="-1.85 1.15"
+               damping="4.0" armature="0.04" frictionloss="0.25"/>
+        <geom name="right_hip_vis" class="visual" type="sphere" pos="0 0 0" size="0.062" material="joint_accent"/>
+        <geom name="right_thigh_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.38"
+              size="0.058" material="armor_dark"/>
+        <geom name="right_thigh_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.38"
+              size="0.058" mass="6.2"/>
+
+        <body name="right_shin" pos="0 0 -0.400">
+          <joint name="right_knee_pitch" type="hinge" axis="0 1 0" range="0.0 2.30"
+                 damping="3.5" armature="0.035" frictionloss="0.2"/>
+          <geom name="right_knee_vis" class="visual" type="cylinder" pos="0 0 0"
+                quat="0.707107 0.707107 0 0" size="0.046 0.038" material="joint_accent"/>
+          <geom name="right_shin_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.37"
+                size="0.046" material="armor_slate"/>
+          <geom name="right_shin_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.37"
+                size="0.046" mass="3.8"/>
+
+          <body name="right_foot" pos="0 0 -0.400">
+            <joint name="right_ankle_pitch" type="hinge" axis="0 1 0" range="-0.85 0.85"
+                   damping="2.0" armature="0.015" frictionloss="0.1"/>
+            <joint name="right_ankle_roll" type="hinge" axis="1 0 0" range="-0.45 0.45"
+                   damping="1.5" armature="0.012" frictionloss="0.1"/>
+            <geom name="right_ankle_vis" class="visual" type="sphere" pos="0 0 0" size="0.036" material="joint_accent"/>
+            <geom name="right_foot_vis" class="visual" type="box" pos="0.045 0 -0.028"
+                  size="0.115 0.052 0.022" material="rubber_sole"/>
+            <geom name="right_foot_col" class="foot_collision" type="box" pos="0.045 0 -0.028"
+                  size="0.115 0.052 0.022" mass="1.35"/>
+            <site name="right_foot_sole_site" group="4" type="box" pos="0.045 0 -0.050"
+                  size="0.110 0.048 0.004" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="right_foot_toe_in" group="4" type="sphere" pos="0.155 0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="right_foot_toe_out" group="4" type="sphere" pos="0.155 -0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="right_foot_heel_in" group="4" type="sphere" pos="-0.065 0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+            <site name="right_foot_heel_out" group="4" type="sphere" pos="-0.065 -0.045 -0.050"
+                  size="0.008" rgba="0.15 0.80 0.85 0.35"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- TORSO + HEAD + DUAL ARMS -->
+      <body name="torso" pos="0 0 0.085">
+        <joint name="waist_yaw" type="hinge" axis="0 0 1" range="-0.85 0.85"
+               damping="3.0" armature="0.025" frictionloss="0.15"/>
+        <joint name="waist_pitch" type="hinge" axis="0 1 0" range="-0.55 0.90"
+               damping="3.5" armature="0.03" frictionloss="0.15"/>
+        <joint name="waist_roll" type="hinge" axis="1 0 0" range="-0.45 0.45"
+               damping="3.0" armature="0.025" frictionloss="0.15"/>
+        <geom name="abdomen_vis" class="visual" type="cylinder" pos="0 0 0.090"
+              size="0.090 0.085" material="armor_dark"/>
+        <geom name="chest_vis" class="visual" type="box" pos="0.005 0 0.280"
+              size="0.095 0.165 0.130" material="armor_slate"/>
+        <geom name="abdomen_col" class="collision" type="cylinder" pos="0 0 0.090"
+              size="0.090 0.085" mass="7.5"/>
+        <geom name="chest_col" class="collision" type="box" pos="0.005 0 0.280"
+              size="0.095 0.165 0.130" mass="14.5"/>
+        <site name="chest_site" group="4" type="sphere" pos="0.010 0 0.280"
+              size="0.028" rgba="0.15 0.80 0.85 0.35"/>
+
+        <body name="head" pos="0 0 0.440">
+          <joint name="neck_yaw" type="hinge" axis="0 0 1" range="-1.05 1.05"
+                 damping="0.5" armature="0.004" frictionloss="0.02"/>
+          <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.60 0.60"
+                 damping="0.5" armature="0.004" frictionloss="0.02"/>
+          <camera name="head_cam" pos="0.095 0 0.095" xyaxes="0 -1 0 0.25 0 0.968" fovy="78"/>
+          <geom name="neck_vis" class="visual" type="cylinder" pos="0 0 0.020"
+                size="0.038 0.030" material="armor_dark"/>
+          <geom name="head_vis" class="visual" type="ellipsoid" pos="0.005 0 0.105"
+                size="0.095 0.080 0.105" material="armor_slate"/>
+          <geom name="visor_vis" class="visual" type="box" pos="0.072 0 0.112"
+                size="0.032 0.062 0.028" material="visor_glass"/>
+          <geom name="head_col" class="collision" type="ellipsoid" pos="0.005 0 0.105"
+                size="0.095 0.080 0.105" mass="3.8"/>
+          <site name="head_site" group="4" type="sphere" pos="0.030 0 0.110"
+                size="0.024" rgba="0.15 0.80 0.85 0.35"/>
+        </body>
+
+      <!-- LEFT ARM + 5-FINGER HAND (7 + 10 = 17 DoF) -->
+      <body name="left_upper_arm" pos="0 0.215 0.360">
+        <joint name="left_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.90 1.55"
+               damping="2.2" armature="0.02" frictionloss="0.1"/>
+        <joint name="left_shoulder_roll" type="hinge" axis="1 0 0" range="-0.35 2.55"
+               damping="2.2" armature="0.02" frictionloss="0.1"/>
+        <joint name="left_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.80 1.80"
+               damping="1.8" armature="0.015" frictionloss="0.08"/>
+        <site name="left_shoulder_site" group="4" type="sphere" pos="0 0 0"
+              size="0.025" rgba="0.15 0.80 0.85 0.35"/>
+        <geom name="left_shoulder_vis" class="visual" type="sphere" pos="0 0 0"
+              size="0.048" material="joint_accent"/>
+        <geom name="left_upper_arm_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.26"
+              size="0.042" material="armor_slate"/>
+        <geom name="left_upper_arm_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.26"
+              size="0.042" mass="2.1"/>
+
+        <body name="left_forearm" pos="0 0 -0.280">
+          <joint name="left_elbow_pitch" type="hinge" axis="0 1 0" range="-2.35 0.0"
+                 damping="1.8" armature="0.015" frictionloss="0.08"/>
+          <site name="left_elbow_site" group="4" type="sphere" pos="0 0 0"
+                size="0.022" rgba="0.15 0.80 0.85 0.35"/>
+          <geom name="left_elbow_vis" class="visual" type="cylinder" pos="0 0 0"
+                quat="0.707107 0.707107 0 0" size="0.036 0.030" material="joint_accent"/>
+          <geom name="left_forearm_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.23"
+                size="0.034" material="armor_dark"/>
+          <geom name="left_forearm_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.23"
+                size="0.034" mass="1.4"/>
+
+          <body name="left_palm" pos="0 0 -0.250">
+            <joint name="left_wrist_yaw" type="hinge" axis="0 0 1" range="-1.50 1.50"
+                   damping="0.6" armature="0.005" frictionloss="0.03"/>
+            <joint name="left_wrist_pitch" type="hinge" axis="0 1 0" range="-1.20 1.20"
+                   damping="0.6" armature="0.005" frictionloss="0.03"/>
+            <joint name="left_wrist_roll" type="hinge" axis="1 0 0" range="-1.20 1.20"
+                   damping="0.5" armature="0.004" frictionloss="0.02"/>
+            <camera name="left_wrist_cam" pos="0.045 -0.020 -0.035"
+                    xyaxes="0 1 0 1 0 0" fovy="70"/>
+            <geom name="left_wrist_vis" class="visual" type="sphere" pos="0 0 0"
+                  size="0.026" material="joint_accent"/>
+            <geom name="left_palm_vis" class="visual" type="box" pos="0 0 -0.042"
+                  size="0.038 0.012 0.040" material="hand_titanium"/>
+            <geom name="left_palm_col" class="collision" type="box" pos="0 0 -0.042"
+                  size="0.038 0.012 0.040" mass="0.38" rgba="0.95 0.55 0.15 0.45"/>
+            <site name="left_wrist_site" group="4" type="sphere" pos="0 0 -0.045"
+                  size="0.016" rgba="0.95 0.25 0.25 0.40"/>
+
+            <body name="left_thumb_prox" pos="0.0360 -0.0060 -0.0320">
+              <joint name="left_thumb_cmc_flex" type="hinge" axis="-0.85 0.52 0" range="0.0 1.25"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="left_thumb_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0150 0 -0.0280" size="0.0085" material="hand_titanium"/>
+              <geom name="left_thumb_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0150 0 -0.0280" size="0.0085" mass="0.018"/>
+              <body name="left_thumb_dist" pos="0.0150 0 -0.0280">
+                <joint name="left_thumb_mcp_flex" type="hinge" axis="-0.85 0.52 0" range="0.0 1.35"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="left_thumb_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0075 0 -0.0240" size="0.0075" material="rubber_sole"/>
+                <geom name="left_thumb_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0075 0 -0.0240" size="0.0075" mass="0.012"/>
+                <site name="left_thumb_tip" group="4" type="sphere" pos="0.0075 0 -0.0240"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="left_index_prox" pos="0.0270 0.0000 -0.0840">
+              <joint name="left_index_mcp_flex" type="hinge" axis="-1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="left_index_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0072" material="hand_titanium"/>
+              <geom name="left_index_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0072" mass="0.018"/>
+              <body name="left_index_dist" pos="0.0000 0 -0.0340">
+                <joint name="left_index_pip_flex" type="hinge" axis="-1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="left_index_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0063" material="rubber_sole"/>
+                <geom name="left_index_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0063" mass="0.012"/>
+                <site name="left_index_tip" group="4" type="sphere" pos="0.0000 0 -0.0280"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="left_middle_prox" pos="0.0090 0.0000 -0.0860">
+              <joint name="left_middle_mcp_flex" type="hinge" axis="-1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="left_middle_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0370" size="0.0072" material="hand_titanium"/>
+              <geom name="left_middle_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0370" size="0.0072" mass="0.018"/>
+              <body name="left_middle_dist" pos="0.0000 0 -0.0370">
+                <joint name="left_middle_pip_flex" type="hinge" axis="-1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="left_middle_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0300" size="0.0063" material="rubber_sole"/>
+                <geom name="left_middle_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0300" size="0.0063" mass="0.012"/>
+                <site name="left_middle_tip" group="4" type="sphere" pos="0.0000 0 -0.0300"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="left_ring_prox" pos="-0.0090 0.0000 -0.0840">
+              <joint name="left_ring_mcp_flex" type="hinge" axis="-1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="left_ring_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0068" material="hand_titanium"/>
+              <geom name="left_ring_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0068" mass="0.018"/>
+              <body name="left_ring_dist" pos="0.0000 0 -0.0340">
+                <joint name="left_ring_pip_flex" type="hinge" axis="-1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="left_ring_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0060" material="rubber_sole"/>
+                <geom name="left_ring_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0060" mass="0.012"/>
+                <site name="left_ring_tip" group="4" type="sphere" pos="0.0000 0 -0.0280"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="left_pinky_prox" pos="-0.0270 0.0000 -0.0800">
+              <joint name="left_pinky_mcp_flex" type="hinge" axis="-1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="left_pinky_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0280" size="0.0062" material="hand_titanium"/>
+              <geom name="left_pinky_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0280" size="0.0062" mass="0.018"/>
+              <body name="left_pinky_dist" pos="0.0000 0 -0.0280">
+                <joint name="left_pinky_pip_flex" type="hinge" axis="-1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="left_pinky_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0230" size="0.0055" material="rubber_sole"/>
+                <geom name="left_pinky_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0230" size="0.0055" mass="0.012"/>
+                <site name="left_pinky_tip" group="4" type="sphere" pos="0.0000 0 -0.0230"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- RIGHT ARM + 5-FINGER HAND (7 + 10 = 17 DoF) -->
+      <body name="right_upper_arm" pos="0 -0.215 0.360">
+        <joint name="right_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.90 1.55"
+               damping="2.2" armature="0.02" frictionloss="0.1"/>
+        <joint name="right_shoulder_roll" type="hinge" axis="1 0 0" range="-2.55 0.35"
+               damping="2.2" armature="0.02" frictionloss="0.1"/>
+        <joint name="right_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.80 1.80"
+               damping="1.8" armature="0.015" frictionloss="0.08"/>
+        <site name="right_shoulder_site" group="4" type="sphere" pos="0 0 0"
+              size="0.025" rgba="0.15 0.80 0.85 0.35"/>
+        <geom name="right_shoulder_vis" class="visual" type="sphere" pos="0 0 0"
+              size="0.048" material="joint_accent"/>
+        <geom name="right_upper_arm_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.26"
+              size="0.042" material="armor_slate"/>
+        <geom name="right_upper_arm_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.26"
+              size="0.042" mass="2.1"/>
+
+        <body name="right_forearm" pos="0 0 -0.280">
+          <joint name="right_elbow_pitch" type="hinge" axis="0 1 0" range="-2.35 0.0"
+                 damping="1.8" armature="0.015" frictionloss="0.08"/>
+          <site name="right_elbow_site" group="4" type="sphere" pos="0 0 0"
+                size="0.022" rgba="0.15 0.80 0.85 0.35"/>
+          <geom name="right_elbow_vis" class="visual" type="cylinder" pos="0 0 0"
+                quat="0.707107 0.707107 0 0" size="0.036 0.030" material="joint_accent"/>
+          <geom name="right_forearm_vis" class="visual" type="capsule" fromto="0 0 -0.02 0 0 -0.23"
+                size="0.034" material="armor_dark"/>
+          <geom name="right_forearm_col" class="collision" type="capsule" fromto="0 0 -0.02 0 0 -0.23"
+                size="0.034" mass="1.4"/>
+
+          <body name="right_palm" pos="0 0 -0.250">
+            <joint name="right_wrist_yaw" type="hinge" axis="0 0 1" range="-1.50 1.50"
+                   damping="0.6" armature="0.005" frictionloss="0.03"/>
+            <joint name="right_wrist_pitch" type="hinge" axis="0 1 0" range="-1.20 1.20"
+                   damping="0.6" armature="0.005" frictionloss="0.03"/>
+            <joint name="right_wrist_roll" type="hinge" axis="1 0 0" range="-1.20 1.20"
+                   damping="0.5" armature="0.004" frictionloss="0.02"/>
+            <camera name="right_wrist_cam" pos="0.045 0.020 -0.035"
+                    xyaxes="0 -1 0 -1 0 0" fovy="70"/>
+            <geom name="right_wrist_vis" class="visual" type="sphere" pos="0 0 0"
+                  size="0.026" material="joint_accent"/>
+            <geom name="right_palm_vis" class="visual" type="box" pos="0 0 -0.042"
+                  size="0.038 0.012 0.040" material="hand_titanium"/>
+            <geom name="right_palm_col" class="collision" type="box" pos="0 0 -0.042"
+                  size="0.038 0.012 0.040" mass="0.38" rgba="0.95 0.55 0.15 0.45"/>
+            <site name="right_wrist_site" group="4" type="sphere" pos="0 0 -0.045"
+                  size="0.016" rgba="0.95 0.25 0.25 0.40"/>
+
+            <body name="right_thumb_prox" pos="0.0360 0.0060 -0.0320">
+              <joint name="right_thumb_cmc_flex" type="hinge" axis="0.85 0.52 0" range="0.0 1.25"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="right_thumb_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0150 0 -0.0280" size="0.0085" material="hand_titanium"/>
+              <geom name="right_thumb_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0150 0 -0.0280" size="0.0085" mass="0.018"/>
+              <body name="right_thumb_dist" pos="0.0150 0 -0.0280">
+                <joint name="right_thumb_mcp_flex" type="hinge" axis="0.85 0.52 0" range="0.0 1.35"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="right_thumb_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0075 0 -0.0240" size="0.0075" material="rubber_sole"/>
+                <geom name="right_thumb_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0075 0 -0.0240" size="0.0075" mass="0.012"/>
+                <site name="right_thumb_tip" group="4" type="sphere" pos="0.0075 0 -0.0240"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="right_index_prox" pos="0.0270 0.0000 -0.0840">
+              <joint name="right_index_mcp_flex" type="hinge" axis="1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="right_index_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0072" material="hand_titanium"/>
+              <geom name="right_index_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0072" mass="0.018"/>
+              <body name="right_index_dist" pos="0.0000 0 -0.0340">
+                <joint name="right_index_pip_flex" type="hinge" axis="1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="right_index_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0063" material="rubber_sole"/>
+                <geom name="right_index_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0063" mass="0.012"/>
+                <site name="right_index_tip" group="4" type="sphere" pos="0.0000 0 -0.0280"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="right_middle_prox" pos="0.0090 0.0000 -0.0860">
+              <joint name="right_middle_mcp_flex" type="hinge" axis="1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="right_middle_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0370" size="0.0072" material="hand_titanium"/>
+              <geom name="right_middle_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0370" size="0.0072" mass="0.018"/>
+              <body name="right_middle_dist" pos="0.0000 0 -0.0370">
+                <joint name="right_middle_pip_flex" type="hinge" axis="1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="right_middle_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0300" size="0.0063" material="rubber_sole"/>
+                <geom name="right_middle_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0300" size="0.0063" mass="0.012"/>
+                <site name="right_middle_tip" group="4" type="sphere" pos="0.0000 0 -0.0300"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="right_ring_prox" pos="-0.0090 0.0000 -0.0840">
+              <joint name="right_ring_mcp_flex" type="hinge" axis="1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="right_ring_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0068" material="hand_titanium"/>
+              <geom name="right_ring_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0340" size="0.0068" mass="0.018"/>
+              <body name="right_ring_dist" pos="0.0000 0 -0.0340">
+                <joint name="right_ring_pip_flex" type="hinge" axis="1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="right_ring_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0060" material="rubber_sole"/>
+                <geom name="right_ring_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0280" size="0.0060" mass="0.012"/>
+                <site name="right_ring_tip" group="4" type="sphere" pos="0.0000 0 -0.0280"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+
+            <body name="right_pinky_prox" pos="-0.0270 0.0000 -0.0800">
+              <joint name="right_pinky_mcp_flex" type="hinge" axis="1 0 0" range="0.0 1.55"
+                     damping="0.08" armature="0.001" frictionloss="0.005"/>
+              <geom name="right_pinky_prox_vis" class="visual" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0280" size="0.0062" material="hand_titanium"/>
+              <geom name="right_pinky_prox_col" class="finger_collision" type="capsule"
+                    fromto="0 0 0 0.0000 0 -0.0280" size="0.0062" mass="0.018"/>
+              <body name="right_pinky_dist" pos="0.0000 0 -0.0280">
+                <joint name="right_pinky_pip_flex" type="hinge" axis="1 0 0" range="0.0 1.65"
+                       damping="0.06" armature="0.0008" frictionloss="0.005"/>
+                <geom name="right_pinky_dist_vis" class="visual" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0230" size="0.0055" material="rubber_sole"/>
+                <geom name="right_pinky_dist_col" class="finger_collision" type="capsule"
+                      fromto="0 0 0 0.0000 0 -0.0230" size="0.0055" mass="0.012"/>
+                <site name="right_pinky_tip" group="4" type="sphere" pos="0.0000 0 -0.0230"
+                      size="0.006" rgba="0.95 0.25 0.25 0.40"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude name="left_pelvis_thigh" body1="pelvis" body2="left_thigh"/>
+    <exclude name="left_thigh_shin" body1="left_thigh" body2="left_shin"/>
+    <exclude name="left_shin_foot" body1="left_shin" body2="left_foot"/>
+    <exclude name="right_pelvis_thigh" body1="pelvis" body2="right_thigh"/>
+    <exclude name="right_thigh_shin" body1="right_thigh" body2="right_shin"/>
+    <exclude name="right_shin_foot" body1="right_shin" body2="right_foot"/>
+    <exclude name="pelvis_torso" body1="pelvis" body2="torso"/>
+    <exclude name="torso_head" body1="torso" body2="head"/>
+    <exclude name="left_right_thigh_clear" body1="left_thigh" body2="right_thigh"/>
+    <exclude name="left_torso_uarm" body1="torso" body2="left_upper_arm"/>
+    <exclude name="left_uarm_farm" body1="left_upper_arm" body2="left_forearm"/>
+    <exclude name="left_farm_palm" body1="left_forearm" body2="left_palm"/>
+    <exclude name="left_palm_thumb_p" body1="left_palm" body2="left_thumb_prox"/>
+    <exclude name="left_thumb_p_d" body1="left_thumb_prox" body2="left_thumb_dist"/>
+    <exclude name="left_palm_index_p" body1="left_palm" body2="left_index_prox"/>
+    <exclude name="left_index_p_d" body1="left_index_prox" body2="left_index_dist"/>
+    <exclude name="left_palm_middle_p" body1="left_palm" body2="left_middle_prox"/>
+    <exclude name="left_middle_p_d" body1="left_middle_prox" body2="left_middle_dist"/>
+    <exclude name="left_palm_ring_p" body1="left_palm" body2="left_ring_prox"/>
+    <exclude name="left_ring_p_d" body1="left_ring_prox" body2="left_ring_dist"/>
+    <exclude name="left_palm_pinky_p" body1="left_palm" body2="left_pinky_prox"/>
+    <exclude name="left_pinky_p_d" body1="left_pinky_prox" body2="left_pinky_dist"/>
+    <exclude name="left_index_middle_p" body1="left_index_prox" body2="left_middle_prox"/>
+    <exclude name="left_index_middle_d" body1="left_index_dist" body2="left_middle_dist"/>
+    <exclude name="left_middle_ring_p" body1="left_middle_prox" body2="left_ring_prox"/>
+    <exclude name="left_middle_ring_d" body1="left_middle_dist" body2="left_ring_dist"/>
+    <exclude name="left_ring_pinky_p" body1="left_ring_prox" body2="left_pinky_prox"/>
+    <exclude name="left_ring_pinky_d" body1="left_ring_dist" body2="left_pinky_dist"/>
+    <exclude name="right_torso_uarm" body1="torso" body2="right_upper_arm"/>
+    <exclude name="right_uarm_farm" body1="right_upper_arm" body2="right_forearm"/>
+    <exclude name="right_farm_palm" body1="right_forearm" body2="right_palm"/>
+    <exclude name="right_palm_thumb_p" body1="right_palm" body2="right_thumb_prox"/>
+    <exclude name="right_thumb_p_d" body1="right_thumb_prox" body2="right_thumb_dist"/>
+    <exclude name="right_palm_index_p" body1="right_palm" body2="right_index_prox"/>
+    <exclude name="right_index_p_d" body1="right_index_prox" body2="right_index_dist"/>
+    <exclude name="right_palm_middle_p" body1="right_palm" body2="right_middle_prox"/>
+    <exclude name="right_middle_p_d" body1="right_middle_prox" body2="right_middle_dist"/>
+    <exclude name="right_palm_ring_p" body1="right_palm" body2="right_ring_prox"/>
+    <exclude name="right_ring_p_d" body1="right_ring_prox" body2="right_ring_dist"/>
+    <exclude name="right_palm_pinky_p" body1="right_palm" body2="right_pinky_prox"/>
+    <exclude name="right_pinky_p_d" body1="right_pinky_prox" body2="right_pinky_dist"/>
+    <exclude name="right_index_middle_p" body1="right_index_prox" body2="right_middle_prox"/>
+    <exclude name="right_index_middle_d" body1="right_index_dist" body2="right_middle_dist"/>
+    <exclude name="right_middle_ring_p" body1="right_middle_prox" body2="right_ring_prox"/>
+    <exclude name="right_middle_ring_d" body1="right_middle_dist" body2="right_ring_dist"/>
+    <exclude name="right_ring_pinky_p" body1="right_ring_prox" body2="right_pinky_prox"/>
+    <exclude name="right_ring_pinky_d" body1="right_ring_dist" body2="right_pinky_dist"/>
+  </contact>
+
+  <actuator>
+    <position name="left_hip_yaw_act" joint="left_hip_yaw" kp="320" ctrlrange="-0.55 0.55" forcerange="-160 160"/>
+    <position name="left_hip_roll_act" joint="left_hip_roll" kp="380" ctrlrange="-0.45 0.45" forcerange="-200 200"/>
+    <position name="left_hip_pitch_act" joint="left_hip_pitch" kp="450" ctrlrange="-1.85 1.15" forcerange="-240 240"/>
+    <position name="left_knee_pitch_act" joint="left_knee_pitch" kp="450" ctrlrange="0.0 2.30" forcerange="-240 240"/>
+    <position name="left_ankle_pitch_act" joint="left_ankle_pitch" kp="260" ctrlrange="-0.85 0.85" forcerange="-140 140"/>
+    <position name="left_ankle_roll_act" joint="left_ankle_roll" kp="200" ctrlrange="-0.45 0.45" forcerange="-100 100"/>
+    <position name="right_hip_yaw_act" joint="right_hip_yaw" kp="320" ctrlrange="-0.55 0.55" forcerange="-160 160"/>
+    <position name="right_hip_roll_act" joint="right_hip_roll" kp="380" ctrlrange="-0.45 0.45" forcerange="-200 200"/>
+    <position name="right_hip_pitch_act" joint="right_hip_pitch" kp="450" ctrlrange="-1.85 1.15" forcerange="-240 240"/>
+    <position name="right_knee_pitch_act" joint="right_knee_pitch" kp="450" ctrlrange="0.0 2.30" forcerange="-240 240"/>
+    <position name="right_ankle_pitch_act" joint="right_ankle_pitch" kp="260" ctrlrange="-0.85 0.85" forcerange="-140 140"/>
+    <position name="right_ankle_roll_act" joint="right_ankle_roll" kp="200" ctrlrange="-0.45 0.45" forcerange="-100 100"/>
+    <position name="waist_yaw_act" joint="waist_yaw" kp="320" ctrlrange="-0.85 0.85" forcerange="-160 160"/>
+    <position name="waist_pitch_act" joint="waist_pitch" kp="360" ctrlrange="-0.55 0.90" forcerange="-180 180"/>
+    <position name="waist_roll_act" joint="waist_roll" kp="320" ctrlrange="-0.45 0.45" forcerange="-160 160"/>
+    <position name="neck_yaw_act" joint="neck_yaw" kp="45" ctrlrange="-1.05 1.05" forcerange="-25 25"/>
+    <position name="neck_pitch_act" joint="neck_pitch" kp="45" ctrlrange="-0.60 0.60" forcerange="-25 25"/>
+    <position name="left_shoulder_pitch_act" joint="left_shoulder_pitch" kp="180" ctrlrange="-2.90 1.55" forcerange="-110 110"/>
+    <position name="left_shoulder_roll_act" joint="left_shoulder_roll" kp="180" ctrlrange="-0.35 2.55" forcerange="-110 110"/>
+    <position name="left_shoulder_yaw_act" joint="left_shoulder_yaw" kp="140" ctrlrange="-1.80 1.80" forcerange="-80 80"/>
+    <position name="left_elbow_pitch_act" joint="left_elbow_pitch" kp="160" ctrlrange="-2.35 0.0" forcerange="-90 90"/>
+    <position name="left_wrist_yaw_act" joint="left_wrist_yaw" kp="55" ctrlrange="-1.50 1.50" forcerange="-30 30"/>
+    <position name="left_wrist_pitch_act" joint="left_wrist_pitch" kp="55" ctrlrange="-1.20 1.20" forcerange="-30 30"/>
+    <position name="left_wrist_roll_act" joint="left_wrist_roll" kp="45" ctrlrange="-1.20 1.20" forcerange="-25 25"/>
+    <position name="left_thumb_cmc_flex_act" joint="left_thumb_cmc_flex" kp="8.0" ctrlrange="0.0 1.25" forcerange="-6.0 6.0"/>
+    <position name="left_thumb_mcp_flex_act" joint="left_thumb_mcp_flex" kp="6.0" ctrlrange="0.0 1.35" forcerange="-5.0 5.0"/>
+    <position name="left_index_mcp_flex_act" joint="left_index_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="left_index_pip_flex_act" joint="left_index_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="left_middle_mcp_flex_act" joint="left_middle_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="left_middle_pip_flex_act" joint="left_middle_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="left_ring_mcp_flex_act" joint="left_ring_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="left_ring_pip_flex_act" joint="left_ring_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="left_pinky_mcp_flex_act" joint="left_pinky_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="left_pinky_pip_flex_act" joint="left_pinky_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="right_shoulder_pitch_act" joint="right_shoulder_pitch" kp="180" ctrlrange="-2.90 1.55" forcerange="-110 110"/>
+    <position name="right_shoulder_roll_act" joint="right_shoulder_roll" kp="180" ctrlrange="-2.55 0.35" forcerange="-110 110"/>
+    <position name="right_shoulder_yaw_act" joint="right_shoulder_yaw" kp="140" ctrlrange="-1.80 1.80" forcerange="-80 80"/>
+    <position name="right_elbow_pitch_act" joint="right_elbow_pitch" kp="160" ctrlrange="-2.35 0.0" forcerange="-90 90"/>
+    <position name="right_wrist_yaw_act" joint="right_wrist_yaw" kp="55" ctrlrange="-1.50 1.50" forcerange="-30 30"/>
+    <position name="right_wrist_pitch_act" joint="right_wrist_pitch" kp="55" ctrlrange="-1.20 1.20" forcerange="-30 30"/>
+    <position name="right_wrist_roll_act" joint="right_wrist_roll" kp="45" ctrlrange="-1.20 1.20" forcerange="-25 25"/>
+    <position name="right_thumb_cmc_flex_act" joint="right_thumb_cmc_flex" kp="8.0" ctrlrange="0.0 1.25" forcerange="-6.0 6.0"/>
+    <position name="right_thumb_mcp_flex_act" joint="right_thumb_mcp_flex" kp="6.0" ctrlrange="0.0 1.35" forcerange="-5.0 5.0"/>
+    <position name="right_index_mcp_flex_act" joint="right_index_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="right_index_pip_flex_act" joint="right_index_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="right_middle_mcp_flex_act" joint="right_middle_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="right_middle_pip_flex_act" joint="right_middle_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="right_ring_mcp_flex_act" joint="right_ring_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="right_ring_pip_flex_act" joint="right_ring_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+    <position name="right_pinky_mcp_flex_act" joint="right_pinky_mcp_flex" kp="8.0" ctrlrange="0.0 1.55" forcerange="-6.0 6.0"/>
+    <position name="right_pinky_pip_flex_act" joint="right_pinky_pip_flex" kp="6.0" ctrlrange="0.0 1.65" forcerange="-5.0 5.0"/>
+  </actuator>
+
+  <sensor>
+    <subtreecom name="whole_body_com" body="pelvis"/>
+    <subtreelinvel name="pelvis_linvel" body="pelvis"/>
+    <gyro name="pelvis_gyro" site="pelvis_site"/>
+    <accelerometer name="pelvis_accel" site="pelvis_site"/>
+    <framepos name="left_wrist_pos" objtype="site" objname="left_wrist_site"/>
+    <framequat name="left_wrist_quat" objtype="site" objname="left_wrist_site"/>
+    <framepos name="right_wrist_pos" objtype="site" objname="right_wrist_site"/>
+    <framequat name="right_wrist_quat" objtype="site" objname="right_wrist_site"/>
+    <touch name="left_foot_touch" site="left_foot_sole_site"/>
+    <touch name="right_foot_touch" site="right_foot_sole_site"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 -0.18 0.36 -0.18 0 0 0 -0.18 0.36 -0.18 0 0 0 0 0 0 -0.12 0.14 0 -0.45 0 0 0 0.20 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 -0.12 -0.14 0 -0.45 0 0 0 0.20 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15" ctrl="0 0 -0.18 0.36 -0.18 0 0 0 -0.18 0.36 -0.18 0 0 0 0 0 0 -0.12 0.14 0 -0.45 0 0 0 0.20 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 -0.12 -0.14 0 -0.45 0 0 0 0.20 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15 0.15"/>
+  </keyframe>
+</mujoco>

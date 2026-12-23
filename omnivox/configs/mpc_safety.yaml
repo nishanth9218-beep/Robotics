@@ -1,0 +1,36 @@
+# Closed-Loop MPC & Safety Verification Parameters
+vehicle:
+  wheelbase_m: 2.85
+  max_steer_rad: 0.60
+  max_steer_rate_rad_s: 0.85
+  max_accel_m_s2: 3.5
+  min_accel_m_s2: -6.5
+  ego_length_m: 4.6
+  ego_width_m: 1.95
+  safety_radius_m: 1.35
+
+mpc:
+  horizon_steps: 12
+  dt: 0.25             # 3.0s lookahead
+  target_speed_m_s: 12.0
+  w_progress: 2.5
+  w_lat_error: 3.0
+  w_heading: 2.0
+  w_accel: 0.25
+  w_steer: 0.8
+  w_steer_rate: 3.5
+  w_obstacle_barrier: 140.0
+  min_clearance_m: 0.85
+
+costmap:
+  occupied_prob_threshold: 0.42
+  vru_inflation_m: 1.15
+  dynamic_lead_time_s: 1.0
+
+verification:
+  scenarios:
+    - highway_sudden_cutin
+    - erratic_auto_rickshaw_weave
+    - livestock_crossing_unmarked
+    - construction_choke_blindside
+  required_collisions: 0

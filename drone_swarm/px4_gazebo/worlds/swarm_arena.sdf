@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="swarm_arena">
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 40 0 0 0</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>140 140</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>140 140</size></plane></geometry>
+          <material>
+            <ambient>0.22 0.25 0.28 1</ambient>
+            <diffuse>0.28 0.32 0.35 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Static Cylindrical Obstacles matching SwarmWorld -->
+    <model name="tower_nw">
+      <static>true</static>
+      <pose>-22 20 11 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>3.2</radius><length>22</length></cylinder></geometry></collision>
+        <visual name="vis"><geometry><cylinder><radius>3.2</radius><length>22</length></cylinder></geometry></visual>
+      </link>
+    </model>
+
+    <model name="tower_ne">
+      <static>true</static>
+      <pose>24 18 11 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>3.5</radius><length>22</length></cylinder></geometry></collision>
+        <visual name="vis"><geometry><cylinder><radius>3.5</radius><length>22</length></cylinder></geometry></visual>
+      </link>
+    </model>
+
+    <model name="tower_sw">
+      <static>true</static>
+      <pose>-20 -22 11 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>3.0</radius><length>22</length></cylinder></geometry></collision>
+        <visual name="vis"><geometry><cylinder><radius>3.0</radius><length>22</length></cylinder></geometry></visual>
+      </link>
+    </model>
+
+    <model name="tower_se">
+      <static>true</static>
+      <pose>22 -20 11 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>3.2</radius><length>22</length></cylinder></geometry></collision>
+        <visual name="vis"><geometry><cylinder><radius>3.2</radius><length>22</length></cylinder></geometry></visual>
+      </link>
+    </model>
+
+    <!-- GPS-Denied Indoor/Urban Concrete Walls + Narrow 0.56m Windows -->
+    <model name="wall_west_lower">
+      <static>true</static>
+      <pose>-10.0 -16.0 7.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 24.0 14.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.0 24.0 14.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <model name="wall_west_upper">
+      <static>true</static>
+      <pose>-10.0 13.0 7.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 18.0 14.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.0 18.0 14.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <model name="wall_east_vert">
+      <static>true</static>
+      <pose>10.0 11.0 7.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>1.0 26.0 14.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>1.0 26.0 14.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <model name="wall_east_horiz">
+      <static>true</static>
+      <pose>18.25 8.0 7.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>15.5 1.0 14.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>15.5 1.0 14.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <model name="wall_south_baffle">
+      <static>true</static>
+      <pose>7.0 -14.0 7.0 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>22.0 1.0 14.0</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>22.0 1.0 14.0</size></box></geometry></visual>
+      </link>
+    </model>
+
+    <!-- Moving Ground Target (UGV) -->
+    <model name="ugv_target">
+      <pose>0 0 0.35 0 0 0</pose>
+      <link name="chassis">
+        <inertial><mass>15.0</mass><inertia><ixx>0.4</ixx><iyy>0.6</iyy><izz>0.8</izz></inertia></inertial>
+        <collision name="col"><geometry><box><size>1.4 0.9 0.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>1.4 0.9 0.5</size></box></geometry>
+          <material><ambient>0.85 0.15 0.15 1</ambient><diffuse>0.9 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl">
+        <topic>/model/ugv_target/cmd_vel</topic>
+      </plugin>
+    </model>
+  </world>
+</sdf>

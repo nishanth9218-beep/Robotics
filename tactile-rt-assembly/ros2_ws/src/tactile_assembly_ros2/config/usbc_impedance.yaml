@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # 1 kHz real-time control loop
+
+    tactile_assembly_controller:
+      type: tactile_assembly_ros2/TactileAssemblyController
+
+tactile_assembly_controller:
+  ros__parameters:
+    task_mode: 0  # 0 = USB-C 0.02 mm blind insertion, 1 = DDR5 snap-fit
+    stiffness_trans: [3600.0, 3600.0, 350.0]
+    stiffness_rot: [16.0, 16.0, 12.0]
+    max_force_n: 35.0
+    max_torque_nm: 3.5
+    nominal_preload_n: -0.8
+    enable_spiral_search: true
+    residual_weights_path: ""
+
+assembly_cell_node:
+  ros__parameters:
+    control_rate_hz: 1000
+    cpu_core: 2
+    sched_priority: 90
+    stiffness_trans: [3600.0, 3600.0, 350.0]
+    stiffness_rot: [16.0, 16.0, 12.0]
+    max_force_n: 35.0
+    max_torque_nm: 3.5
+    residual_weights_path: ""

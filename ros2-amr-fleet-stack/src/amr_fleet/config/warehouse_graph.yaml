@@ -1,0 +1,54 @@
+# Warehouse Stations & Mutual-Exclusion Conflict Zones (meters in map frame)
+stations:
+  dock_south:
+    x: -7.5
+    y: -2.5
+    yaw: 0.0
+  dock_north:
+    x: -7.5
+    y: 2.5
+    yaw: 0.0
+  aisle_west_south:
+    x: -3.0
+    y: -2.25
+    yaw: 0.0
+  aisle_west_north:
+    x: -3.0
+    y: 2.25
+    yaw: 0.0
+  central_cross:
+    x: 0.25
+    y: 0.0
+    yaw: 0.0
+  aisle_east_south:
+    x: 3.5
+    y: -2.25
+    yaw: 0.0
+  aisle_east_north:
+    x: 3.5
+    y: 2.25
+    yaw: 0.0
+  packing_south:
+    x: 7.5
+    y: -2.5
+    yaw: 3.1416
+  packing_north:
+    x: 7.5
+    y: 2.5
+    yaw: 3.1416
+  charging_bay:
+    x: -7.5
+    y: -6.0
+    yaw: 1.5708
+
+conflict_zones:
+  central_intersection:
+    min_x: -1.1
+    max_x: 1.6
+    min_y: -1.3
+    max_y: 1.3
+  east_corridor_choke:
+    min_x: 1.8
+    max_x: 5.2
+    min_y: 1.3
+    max_y: 3.2

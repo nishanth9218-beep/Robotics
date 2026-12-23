@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    channel_type: "serial"
+    serial_port: "/dev/rplidar"
+    serial_baudrate: 1000000  # 1M for RPLIDAR S2; set 115200 for A1 / 256000 for A2
+    frame_id: "lidar_link"
+    inverted: false
+    angle_compensate: true
+    scan_mode: "DenseBoost"

@@ -1,0 +1,47 @@
+# OmniVox Real-Time 6-Camera 3D Occupancy & Trajectory Config
+# Target Hardware: NVIDIA Jetson AGX Orin (64GB, 275 TOPS INT8 / 138 TFLOPS FP16)
+# Target Latency: < 33.3 ms (30+ FPS end-to-end)
+
+model:
+  name: omnivox_orin_30fps
+  num_cameras: 6
+  camera_names:
+    - CAM_FRONT
+    - CAM_FRONT_RIGHT
+    - CAM_FRONT_LEFT
+    - CAM_BACK
+    - CAM_BACK_LEFT
+    - CAM_BACK_RIGHT
+  image_height: 256
+  image_width: 704
+  # Lightweight MVP dimensions; scale to (200, 200, 16) at 0.4m for full Orin deployment
+  voxel_grid:
+    x_range: [-40.0, 40.0]
+    y_range: [-40.0, 40.0]
+    z_range: [-1.0, 5.4]
+    nx: 100   # 0.8m MVP (set 200 for 0.4m Orin prod)
+    ny: 100   # 0.8m MVP (set 200 for 0.4m Orin prod)
+    nz: 8     # 0.8m MVP (set 16  for 0.4m Orin prod)
+  backbone:
+    in_channels: 3
+    base_channels: 32
+    feat_channels: 64
+    downsample_stride: 8
+  occupancy_head:
+    voxel_channels: 64
+    hidden_channels: 64
+    num_classes: 18
+  trajectory_head:
+    num_modes: 6
+    horizon_steps: 6
+    dt: 0.5
+    embed_dim: 128
+
+orin_latency_budget_ms:
+  image_preprocess_and_sync: 1.5
+  backbone_fp16_6cam: 9.8
+  fused_cuda_voxel_proj: 2.4   # vs ~8.1ms naive PyTorch grid_sample + intermediate grids
+  bev_3d_occupancy_head: 7.5
+  trajectory_head: 2.1
+  esdf_and_mpc_solver: 4.5
+  total_target_ms: 27.8        # ~36.0 FPS (>30 FPS target)

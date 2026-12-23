@@ -1,0 +1,10 @@
+<library path="tactile_assembly_ros2">
+  <class name="tactile_assembly_ros2/TactileAssemblyController"
+         type="tactile_assembly_ros2::TactileAssemblyController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Deterministic 1 kHz SE(3) Cartesian Impedance + Residual RL Assembly Controller
+      with 100 Hz F/T derivative history and <= 2 ms snap-fit latch force cutoff.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,88 @@
+services:
+  zenoh-router:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sim
+    image: amr-fleet:sim-jazzy
+    network_mode: host
+    volumes:
+      - ./zenoh_router_config.json5:/etc/zenoh_router_config.json5:ro
+    environment:
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+      - ZENOH_ROUTER_CONFIG_URI=/etc/zenoh_router_config.json5
+    command: ["ros2", "run", "rmw_zenoh_cpp", "rmw_zenohd"]
+
+  wms-dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sim
+    image: amr-fleet:sim-jazzy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+      - ZENOH_SESSION_CONFIG_URI=/opt/ros/jazzy/share/rmw_zenoh_cpp/config/DEFAULT_RMW_ZENOH_SESSION_CONFIG.json5
+    command: ["ros2", "run", "amr_wms", "wms_server", "--host", "0.0.0.0", "--port", "8080"]
+    depends_on:
+      - zenoh-router
+
+  sim:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sim
+    image: amr-fleet:sim-jazzy
+    stdin_open: true
+    tty: true
+    network_mode: host
+    volumes:
+      - ../src:/ws/src
+    environment:
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+    depends_on:
+      - zenoh-router
+
+  sim-novnc:
+    profiles: ["novnc"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sim
+    image: amr-fleet:sim-jazzy
+    ports:
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ../src:/ws/src
+    environment:
+      - DISPLAY=:1
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+    command: >
+      bash -lc "
+      ros2 run rmw_zenoh_cpp rmw_zenohd &
+      Xvfb :1 -screen 0 1600x900x24 &
+      sleep 1 &&
+      fluxbox &
+      x11vnc -display :1 -forever -shared -nopw -rfbport 5900 &
+      websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
+      sleep 2 &&
+      ros2 launch amr_gazebo sim_fleet.launch.py
+      "
+
+  jetson-bringup:
+    profiles: ["jetson"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.jetson
+    image: amr-fleet:jetson-jazzy
+    network_mode: host
+    privileged: true
+    devices:
+      - /dev/rplidar:/dev/rplidar
+      - /dev/microros_mcu:/dev/microros_mcu
+    environment:
+      - ROBOT_NAME=${ROBOT_NAME:-amr_jetson}
+      - SLAM_MODE=${SLAM_MODE:-false}
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+      - ZENOH_ROUTER_IP=${ZENOH_ROUTER_IP:-127.0.0.1}
+    command: >
+      bash -lc "ros2 launch amr_hardware bringup_hardware.launch.py robot_name:=${ROBOT_NAME:-amr_jetson} hardware_driver:=ros2_control_cpp slam:=${SLAM_MODE:-false} lean:=false"

@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "scenario": "highway_sudden_cutin",
+      "steps": 30,
+      "collisions": 0,
+      "min_clearance_m": 11.33981268661923,
+      "final_ego_x": -6.510786278732873,
+      "avg_perception_ms": 119.98200139981539,
+      "avg_mpc_ms": 133.795361033602,
+      "passed": true
+    },
+    {
+      "scenario": "erratic_auto_rickshaw_weave",
+      "steps": 30,
+      "collisions": 0,
+      "min_clearance_m": 8.007349522676805,
+      "final_ego_x": 27.712560336366103,
+      "avg_perception_ms": 157.07841530092992,
+      "avg_mpc_ms": 101.45374029816594,
+      "passed": true
+    },
+    {
+      "scenario": "livestock_crossing_unmarked",
+      "steps": 30,
+      "collisions": 0,
+      "min_clearance_m": 10.899827154469465,
+      "final_ego_x": 24.296928524828218,
+      "avg_perception_ms": 162.70737496767347,
+      "avg_mpc_ms": 113.32962766561347,
+      "passed": true
+    },
+    {
+      "scenario": "construction_choke_blindside",
+      "steps": 30,
+      "collisions": 0,
+      "min_clearance_m": 6.283735007916687,
+      "final_ego_x": 32.03204243859583,
+      "avg_perception_ms": 150.35176390471557,
+      "avg_mpc_ms": 160.0517083958645,
+      "passed": true
+    }
+  ]
+}

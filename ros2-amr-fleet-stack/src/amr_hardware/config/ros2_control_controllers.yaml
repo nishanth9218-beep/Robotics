@@ -1,0 +1,43 @@
+/**:
+  controller_manager:
+    ros__parameters:
+      update_rate: 50
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+      diff_drive_controller:
+        type: diff_drive_controller/DiffDriveController
+
+  diff_drive_controller:
+    ros__parameters:
+      left_wheel_names: ["left_wheel_joint"]
+      right_wheel_names: ["right_wheel_joint"]
+
+      wheel_separation: 0.36
+      wheel_radius: 0.08
+      wheel_separation_multiplier: 1.0
+      left_wheel_radius_multiplier: 1.0
+      right_wheel_radius_multiplier: 1.0
+
+      publish_rate: 50.0
+      odom_frame_id: odom
+      base_frame_id: base_footprint
+      pose_covariance_diagonal: [0.005, 0.005, 0.0, 0.0, 0.0, 0.02]
+      twist_covariance_diagonal: [0.01, 0.005, 0.0, 0.0, 0.0, 0.02]
+
+      open_loop: false
+      # CRITICAL: EKF (robot_localization) owns odom -> base_footprint TF
+      enable_odom_tf: false
+
+      cmd_vel_timeout: 0.35
+      publish_limited_velocity: true
+      linear.x.has_velocity_limits: true
+      linear.x.max_velocity: 0.9
+      linear.x.min_velocity: -0.35
+      linear.x.has_acceleration_limits: true
+      linear.x.max_acceleration: 1.5
+      linear.x.min_acceleration: -2.0
+      angular.z.has_velocity_limits: true
+      angular.z.max_velocity: 2.0
+      angular.z.min_velocity: -2.0
+      angular.z.has_acceleration_limits: true
+      angular.z.max_acceleration: 3.0

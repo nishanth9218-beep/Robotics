@@ -1,0 +1,12 @@
+{
+  // Eclipse Zenoh router config for hybrid Virtual (amd64/arm64) + Physical Jetson Orin Nano fleet
+  mode: "router",
+  listen: {
+    endpoints: ["tcp/0.0.0.0:7447"]
+  },
+  scouting: {
+    multicast: {
+      enabled: true
+    }
+  }
+}

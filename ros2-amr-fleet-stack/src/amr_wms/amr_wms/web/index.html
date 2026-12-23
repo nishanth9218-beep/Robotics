@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMR Fleet WMS Order Dashboard</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b; --red: #ef4444; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    h1 { margin: 0; font-size: 20px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #0c4a6e; color: #7dd3fc; }
+    .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    h2 { margin: 0 0 12px 0; font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    svg { width: 100%; height: 380px; background: #0b1120; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    select, input, button { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; }
+    button { background: #0284c7; border-color: #0369a1; cursor: pointer; font-weight: 600; }
+    button:hover { background: #0369a1; }
+    button.warn { background: #b45309; border-color: #92400e; }
+    button.danger { background: #b91c1c; border-color: #991b1b; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .IDLE { background: #14532d; color: #86efac; }
+    .EN_ROUTE_PICKUP, .EN_ROUTE_DROPOFF { background: #1e3a8a; color: #93c5fd; }
+    .EN_ROUTE_CHARGE, .CHARGING { background: #78350f; color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Warehouse Management System (WMS) — Hybrid AMR Fleet</h1>
+      <div style="color: var(--muted); font-size: 12px; margin-top: 4px;">
+        5 Virtual AMRs + 1 Physical Jetson Orin Nano Rover &bull; RMW: <code>rmw_zenoh_cpp</code> &bull; CBS MAPF + Semantic Costmap
+      </div>
+    </div>
+    <span id="modeBadge" class="badge">Connecting...</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Live Warehouse Map &amp; CBS Fleet Positions</h2>
+      <svg id="mapSvg" viewBox="-11 -9 22 18"></svg>
+      <div class="row" style="margin-top: 12px;">
+        <select id="pickupSel"></select>
+        <select id="dropoffSel"></select>
+        <input id="prioInp" type="number" min="1" max="10" value="2" style="width: 70px;" title="Priority" />
+        <button onclick="submitOrder()">Dispatch Order</button>
+        <button class="warn" onclick="injectSemantic('human', 0.25, 0.0)">Spawn Human (Wait)</button>
+        <button class="danger" onclick="injectSemantic('dropped_pallet', 3.5, -2.2)">Drop Pallet (Reroute)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Fleet Telemetry &amp; Battery Auto-Docking</h2>
+      <table>
+        <thead><tr><th>Robot</th><th>Type</th><th>Status</th><th>Battery</th><th>Order</th><th>Action</th></tr></thead>
+        <tbody id="robotsBody"></tbody>
+      </table>
+      <h2 style="margin-top: 16px;">WMS Order Queue &amp; Hand-Offs</h2>
+      <table>
+        <thead><tr><th>Order</th><th>Route</th><th>Robot</th><th>Status</th></tr></thead>
+        <tbody id="tasksBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const STATIONS = ["dock_south","dock_north","aisle_west_south","aisle_west_north","central_cross","aisle_east_south","aisle_east_north","packing_south","packing_north","charging_bay"];
+    const pSel = document.getElementById("pickupSel");
+    const dSel = document.getElementById("dropoffSel");
+    STATIONS.forEach(s => {
+      pSel.add(new Option("Pickup: " + s, s));
+      dSel.add(new Option("Dropoff: " + s, s));
+    });
+    dSel.value = "packing_north";
+
+    async function api(path, body) {
+      const res = await fetch(path, body ? {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+      } : {});
+      return res.json();
+    }
+
+    async function submitOrder() {
+      await api("/api/orders", {pickup: pSel.value, dropoff: dSel.value, priority: Number(document.getElementById("prioInp").value)});
+      refresh();
+    }
+
+    async function triggerLowBattery(robotId) {
+      await api("/api/battery", {robot_id: robotId, battery_pct: 14.0});
+      refresh();
+    }
+
+    async function injectSemantic(label, x, y) {
+      await api("/api/semantic", {label, x, y, radius: 0.45, confidence: 0.96});
+      refresh();
+    }
+
+    function renderMap(state) {
+      const svg = document.getElementById("mapSvg");
+      let html = `
+        <rect x="-10.1" y="-8.1" width="20.2" height="16.2" fill="#0f172a" stroke="#475569" stroke-width="0.15"/>
+        <rect x="-4.8" y="4.0" width="3.6" height="1.0" fill="#1d4ed8"/>
+        <rect x="-4.8" y="-0.5" width="3.6" height="1.0" fill="#1d4ed8"/>
+        <rect x="-4.8" y="-5.0" width="3.6" height="1.0" fill="#1d4ed8"/>
+        <rect x="1.7" y="4.0" width="3.6" height="1.0" fill="#1d4ed8"/>
+        <rect x="1.7" y="-0.5" width="3.6" height="1.0" fill="#1d4ed8"/>
+        <rect x="1.7" y="-5.0" width="3.6" height="1.0" fill="#1d4ed8"/>
+      `;
+      (state.semantic || []).forEach(o => {
+        const col = o.label === "human" ? "#f59e0b" : "#ef4444";
+        html += `<circle cx="${o.x}" cy="${-o.y}" r="${o.radius}" fill="${col}" fill-opacity="0.45" stroke="${col}" stroke-width="0.08"/>`;
+      });
+      Object.entries(state.robots || {}).forEach(([rid, r]) => {
+        const isPhys = rid.includes("jetson");
+        const col = isPhys ? "#a855f7" : "#38bdf8";
+        html += `<circle cx="${r.x}" cy="${-r.y}" r="0.34" fill="${col}" stroke="#fff" stroke-width="0.06"/>`;
+        html += `<text x="${r.x + 0.4}" y="${-r.y + 0.12}" fill="#e2e8f0" font-size="0.45">${rid}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    async function refresh() {
+      try {
+        const state = await api("/api/state");
+        document.getElementById("modeBadge").textContent = state.mode || "LIVE";
+        renderMap(state);
+
+        const rb = document.getElementById("robotsBody");
+        rb.innerHTML = Object.entries(state.robots || {}).map(([rid, r]) => `
+          <tr>
+            <td><strong>${rid}</strong></td>
+            <td>${rid.includes("jetson") ? "Physical Jetson" : "Virtual Sim"}</td>
+            <td><span class="pill ${r.status}">${r.status}</span></td>
+            <td>${r.battery_pct}%</td>
+            <td>${r.task || "-"}</td>
+            <td><button class="warn" style="padding:3px 7px;font-size:11px;" onclick="triggerLowBattery('${rid}')">Test 14%</button></td>
+          </tr>
+        `).join("");
+
+        const tb = document.getElementById("tasksBody");
+        tb.innerHTML = Object.entries(state.tasks || {}).slice(-8).reverse().map(([tid, t]) => `
+          <tr>
+            <td>${tid}</td>
+            <td>${t.pickup} &rarr; ${t.dropoff}</td>
+            <td>${t.robot || "-"}</td>
+            <td>${t.status} (${t.phase})</td>
+          </tr>
+        `).join("");
+      } catch (e) {}
+    }
+
+    refresh();
+    setInterval(refresh, 1000);
+  </script>
+</body>
+</html>

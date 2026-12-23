@@ -1,0 +1,9 @@
+<library path="amr_semantic_costmap">
+  <class name="amr_semantic_costmap::SemanticLayer"
+         type="amr_semantic_costmap::SemanticLayer"
+         base_class_type="nav2_costmap_2d::Layer">
+    <description>
+      Dynamic semantic costmap plugin: marks humans with temporary slowdown rings and dropped pallets as persistent lethal obstacles.
+    </description>
+  </class>
+</library>

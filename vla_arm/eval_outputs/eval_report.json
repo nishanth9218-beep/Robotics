@@ -1,0 +1,566 @@
+{
+  "nominal_seen": {
+    "episodes": 10,
+    "success_rate": 0.7,
+    "pickup_rate": 0.7,
+    "mean_dist_to_bin_m": 0.1112134466964525,
+    "details": [
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.0076573728760282395,
+        "item_pos": [
+          0.4624442617724161,
+          -0.0012434545422976599,
+          0.005997862345657126
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "stepped_wedge",
+        "instruction": "pick up the green irregular item and sort it into the center basket",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.019299528568483066,
+        "item_pos": [
+          0.2492153321696743,
+          -0.34695728327204156,
+          0.005998934652442999
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "pick the blue t-shaped part and move it to the blue bin",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.022603401360695725,
+        "item_pos": [
+          0.2622088268678818,
+          -0.32579503124563886,
+          0.005998934652443106
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "take the blue t-shaped part and drop it into the blue basket",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.03132498513325334,
+        "item_pos": [
+          0.20963936473767572,
+          0.3222872495135228,
+          0.005998934652443221
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "t_block",
+        "instruction": "pick up the red t-shaped part and drop it into the left bin",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.24677127527929524,
+        "item_pos": [
+          0.2363829036537028,
+          0.07949285878426192,
+          -0.00014098587219206132
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "l_bracket",
+        "instruction": "take the green angled bracket and place it in the green tray",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.005745537869899914,
+        "item_pos": [
+          0.2451368803808169,
+          -0.32742635173972195,
+          0.005998934652553999
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "l_bracket",
+        "instruction": "pick the blue angled bracket and move it to the blue tray",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.001720487865524986,
+        "item_pos": [
+          0.24055113647518106,
+          0.3283701757514555,
+          0.005998934652351078
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "l_bracket",
+        "instruction": "lift the red irregular item and put it in the left basket",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.2775887488090399,
+        "item_pos": [
+          0.24740656128078795,
+          -0.1658543774053752,
+          -0.00020297389437892485
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "t_block",
+        "instruction": "grab the green t-block and place it in the green bin",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.01109005942436315,
+        "item_pos": [
+          0.2385580957188872,
+          -0.3409959233391296,
+          0.005998934652443028
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "pick up the blue irregular item and sort it into the blue basket",
+        "lighting_preset": "nominal"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.4883330697779414,
+        "item_pos": [
+          0.24274471034320738,
+          -0.15832535629831843,
+          0.0014041516440786847
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "dumbbell",
+        "instruction": "grab the red irregular item and move it to the left bin",
+        "lighting_preset": "nominal"
+      }
+    ]
+  },
+  "extreme_lighting_seen": {
+    "episodes": 10,
+    "success_rate": 0.5,
+    "pickup_rate": 0.6,
+    "mean_dist_to_bin_m": 0.16086000555731966,
+    "details": [
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.04059049628810854,
+        "item_pos": [
+          0.5067418483035555,
+          0.017251810692024954,
+          0.005998190522648434
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "stepped_wedge",
+        "instruction": "pick up the green irregular item and sort it into the center basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.01887366730004094,
+        "item_pos": [
+          0.253043861258364,
+          -0.34364085777453846,
+          0.005998797653695352
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "pick the blue t-shaped part and move it to the blue bin",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.01833615374215936,
+        "item_pos": [
+          0.25832999764071,
+          -0.32952489943415153,
+          0.005999120007078263
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "take the blue t-shaped part and drop it into the blue basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.02974586180620802,
+        "item_pos": [
+          0.21028503477737348,
+          0.32864458994687146,
+          0.005999013738201792
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "t_block",
+        "instruction": "pick up the red t-shaped part and drop it into the left bin",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.22422152037335402,
+        "item_pos": [
+          0.2556617627422139,
+          0.06583623810458353,
+          -6.201234156312779e-05
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "l_bracket",
+        "instruction": "take the green angled bracket and place it in the green tray",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": true,
+        "dist_to_bin_m": 0.012167994199878423,
+        "item_pos": [
+          0.24842492425969487,
+          -0.32122043656742094,
+          0.09424458381741083
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "l_bracket",
+        "instruction": "pick the blue angled bracket and move it to the blue tray",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.4915282973660581,
+        "item_pos": [
+          0.2743558933626275,
+          -0.16032615645387688,
+          -4.384443749737442e-05
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "l_bracket",
+        "instruction": "lift the red irregular item and put it in the left basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.2769559619783279,
+        "item_pos": [
+          0.2507646013943723,
+          -0.16923488078281193,
+          -0.00014863272666771512
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "t_block",
+        "instruction": "grab the green t-block and place it in the green bin",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.008570129016945338,
+        "item_pos": [
+          0.23435095101213765,
+          -0.3364447930067474,
+          0.005999088098586395
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "t_block",
+        "instruction": "pick up the blue irregular item and sort it into the blue basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.48760997350211593,
+        "item_pos": [
+          0.2428776277014993,
+          -0.1576014822757881,
+          0.00146511025936925
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "dumbbell",
+        "instruction": "grab the red irregular item and move it to the left bin",
+        "lighting_preset": "random_extreme"
+      }
+    ]
+  },
+  "extreme_lighting_unseen": {
+    "episodes": 10,
+    "success_rate": 0.4,
+    "pickup_rate": 0.7,
+    "mean_dist_to_bin_m": 0.13399246043339727,
+    "details": [
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.2568666869669332,
+        "item_pos": [
+          0.22957014878868603,
+          0.0904100742167259,
+          0.0024722909210435286
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "u_clip",
+        "instruction": "pick the green irregular item and place it in the center basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": true,
+        "dist_to_bin_m": 0.1732999527520479,
+        "item_pos": [
+          0.281888026121914,
+          -0.16183856895390109,
+          0.13593218435950688
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "u_clip",
+        "instruction": "grab the blue irregular item and move it to the right tray",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.009604492722645476,
+        "item_pos": [
+          0.23078678516264428,
+          -0.3272865238493625,
+          0.0059992713671844595
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "u_clip",
+        "instruction": "pick up the blue u-clip and put it in the blue basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": true,
+        "dist_to_bin_m": 0.04759899048946336,
+        "item_pos": [
+          0.24718954532898582,
+          -0.28294711131526057,
+          0.12896330375703283
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "cross_gear",
+        "instruction": "grab the blue irregular item and drop it into the right basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.008790587239058737,
+        "item_pos": [
+          0.23291623211944174,
+          0.3247947472086484,
+          0.005997811493722162
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "jagged_rock",
+        "instruction": "lift the red rough polyhedron and move it to the left basket",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.4355866786726086,
+        "item_pos": [
+          0.29712263956509255,
+          -0.10182491670369238,
+          -1.8481730123561423e-06
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "jagged_rock",
+        "instruction": "grab the red faceted stone and place it in the red bin",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": false,
+        "dist_to_bin_m": 0.19378238819994584,
+        "item_pos": [
+          0.27844403451844557,
+          0.029290374953285306,
+          -0.00011627975042180287
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "cross_gear",
+        "instruction": "take the green irregular item and place it in the center tray",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": false,
+        "picked_up": true,
+        "dist_to_bin_m": 0.18549613835760603,
+        "item_pos": [
+          0.31082107422435157,
+          0.09524120397440776,
+          0.03047268904888299
+        ],
+        "bin_xy": [
+          0.47,
+          0.0
+        ],
+        "target_color": "green",
+        "target_shape": "cross_gear",
+        "instruction": "pick up the green cross gear and sort it into the center tray",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.005291253248337993,
+        "item_pos": [
+          0.2366115344029487,
+          -0.32593605341624093,
+          0.005997646344763976
+        ],
+        "bin_xy": [
+          0.24,
+          -0.33
+        ],
+        "target_color": "blue",
+        "target_shape": "jagged_rock",
+        "instruction": "pick up the blue jagged rock and place it in the blue bin",
+        "lighting_preset": "random_extreme"
+      },
+      {
+        "success": true,
+        "picked_up": true,
+        "dist_to_bin_m": 0.02360743568532557,
+        "item_pos": [
+          0.24388070104866597,
+          0.3067137126401037,
+          0.005999306267129941
+        ],
+        "bin_xy": [
+          0.24,
+          0.33
+        ],
+        "target_color": "red",
+        "target_shape": "u_clip",
+        "instruction": "pick up the red c-shaped bracket and put it in the left basket",
+        "lighting_preset": "random_extreme"
+      }
+    ]
+  }
+}

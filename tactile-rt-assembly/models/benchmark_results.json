@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "episodes": 50.0,
+    "success_rate_pct": 44.0,
+    "mean_insert_time_s": 0.8463636363636362,
+    "p95_insert_time_s": 1.236,
+    "mean_peak_force_n": 4.988153562254459,
+    "max_peak_force_n": 5.243504812324798,
+    "mean_depth_mm": 2.707363651342376
+  },
+  "residual_rl_cpp": {
+    "episodes": 50.0,
+    "success_rate_pct": 62.0,
+    "mean_insert_time_s": 0.7670967741935484,
+    "p95_insert_time_s": 1.09,
+    "mean_peak_force_n": 5.0048856654072935,
+    "max_peak_force_n": 5.52925259530571,
+    "mean_depth_mm": 3.6857020798071267
+  }
+}

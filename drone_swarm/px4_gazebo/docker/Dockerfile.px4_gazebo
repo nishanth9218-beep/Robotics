@@ -1,0 +1,50 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=UTC
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    cmake \
+    ninja-build \
+    build-essential \
+    python3 \
+    python3-pip \
+    python3-venv \
+    lsb-release \
+    gnupg \
+    xvfb \
+    x11vnc \
+    novnc \
+    websockify \
+    fluxbox \
+    && rm -rf /var/lib/apt/lists/*
+
+# Gazebo Harmonic repository
+RUN curl -sSL https://packages.osrfoundation.org/gazebo.gpg -o /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" > /etc/apt/sources.list.d/gazebo-stable.list && \
+    apt-get update && apt-get install -y --no-install-recommends gz-harmonic && \
+    rm -rf /var/lib/apt/lists/*
+
+# PX4 Autopilot SITL build
+WORKDIR /opt
+RUN git clone --depth 1 --branch v1.15.2 https://github.com/PX4/PX4-Autopilot.git --recursive && \
+    cd PX4-Autopilot && \
+    bash Tools/setup/ubuntu.sh --no-nuttx && \
+    DONT_RUN=1 make px4_sitl gz_x500
+
+RUN pip3 install --no-cache-dir --break-system-packages pymavlink pyyaml mavsdk eclipse-zenoh
+
+# Micro-XRCE-DDS Agent for PX4 uXRCE-DDS ROS 2 bridge
+RUN git clone --depth 1 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git /opt/Micro-XRCE-DDS-Agent && \
+    cd /opt/Micro-XRCE-DDS-Agent && mkdir build && cd build && \
+    cmake .. && make -j"$(nproc)" && make install && ldconfig
+
+WORKDIR /ws
+COPY . /ws/drone_swarm
+ENV PYTHONPATH=/ws/drone_swarm/src
+
+CMD ["bash"]

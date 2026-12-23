@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# C++ build artifacts
+cpp/build/
+*.o
+*.a
+*.dylib
+*.so
+
+# Large training checkpoints (keep exported .rma1 deployment weights)
+checkpoints/*.pt
+!checkpoints/*.rma1
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

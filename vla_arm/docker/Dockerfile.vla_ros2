@@ -1,0 +1,26 @@
+FROM ros:jazzy-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+SHELL ["/bin/bash", "-lc"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    libeigen3-dev \
+    python3-pip \
+    python3-colcon-common-extensions \
+    ros-jazzy-ros2-control \
+    ros-jazzy-ros2-controllers \
+    ros-jazzy-moveit-ros-planning-interface \
+    ros-jazzy-control-msgs \
+    ros-jazzy-trajectory-msgs \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --break-system-packages numpy scipy onnxruntime
+
+WORKDIR /ws/vla_arm/ros2_ws
+COPY vla_arm/ros2_ws/src /ws/vla_arm/ros2_ws/src
+RUN source /opt/ros/jazzy/setup.bash && \
+    colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+CMD ["bash", "-lc", "source /opt/ros/jazzy/setup.bash && source /ws/vla_arm/ros2_ws/install/setup.bash && ros2 launch vla_arm_control vla_ros2_bridge.launch.py"]

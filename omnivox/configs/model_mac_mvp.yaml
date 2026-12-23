@@ -1,0 +1,36 @@
+# OmniVox Fast Local Mac / CPU-MPS MVP Config
+# Use configs/model_orin_30fps.yaml for full 256x704 Jetson AGX Orin production deployment.
+
+model:
+  name: omnivox_mac_mvp
+  num_cameras: 6
+  camera_names:
+    - CAM_FRONT
+    - CAM_FRONT_RIGHT
+    - CAM_FRONT_LEFT
+    - CAM_BACK
+    - CAM_BACK_LEFT
+    - CAM_BACK_RIGHT
+  image_height: 128
+  image_width: 352
+  voxel_grid:
+    x_range: [-32.0, 32.0]
+    y_range: [-32.0, 32.0]
+    z_range: [-1.0, 4.6]
+    nx: 64
+    ny: 64
+    nz: 6
+  backbone:
+    in_channels: 3
+    base_channels: 24
+    feat_channels: 48
+    downsample_stride: 4
+  occupancy_head:
+    voxel_channels: 48
+    hidden_channels: 48
+    num_classes: 18
+  trajectory_head:
+    num_modes: 6
+    horizon_steps: 6
+    dt: 0.5
+    embed_dim: 96

@@ -1,0 +1,47 @@
+swarm:
+  num_drones: 7
+  mission_mode: "mapping"          # "mapping" | "tracking"
+  arena_bounds:
+    x_min: -50.0
+    x_max: 50.0
+    y_min: -50.0
+    y_max: 50.0
+    z_min: 3.0
+    z_max: 25.0
+  cruise_altitude_m: 10.0
+  altitude_stagger_m: 0.6
+
+mavlink:
+  base_sitl_port: 14540
+  base_gcs_port: 14580
+  heartbeat_hz: 2.0
+  offboard_setpoint_hz: 20.0
+  gossip_hz: 5.0
+  mesh_range_m: 65.0
+  packet_loss_prob: 0.03
+
+avoidance:
+  safety_radius_m: 2.2
+  drone_radius_m: 0.65
+  time_horizon_s: 3.5
+  obstacle_horizon_s: 2.5
+  max_speed_mps: 6.5
+  max_vertical_speed_mps: 2.5
+  neighbor_sense_range_m: 25.0
+
+consensus:
+  heartbeat_timeout_s: 1.6
+  suspected_timeout_s: 0.9
+  cbba_max_rounds: 6
+  cekf_consensus_gain: 0.35
+
+mapping:
+  cell_size_m: 4.0
+  sensor_radius_m: 11.0
+  coverage_target_pct: 95.0
+
+tracking:
+  orbit_radius_m: 12.0
+  angular_speed_rad_s: 0.35
+  sensor_range_m: 28.0
+  measurement_noise_std_m: 0.45

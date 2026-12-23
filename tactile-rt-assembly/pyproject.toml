@@ -1,0 +1,22 @@
+[project]
+name = "tactile-rt-assembly"
+version = "0.1.0"
+description = "Deterministic 1 kHz C++20 Force/Tactile Impedance Control with Residual RL for 0.02 mm Blind Robotic Assembly"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco>=3.2.0",
+    "numpy>=1.26.0",
+    "torch>=2.4.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]

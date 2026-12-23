@@ -1,0 +1,9 @@
+# Persistent device symlinks for Jetson Orin Nano AMR Rover
+# Install to /etc/udev/rules.d/99-amr-hardware.rules && sudo udevadm control --reload-rules
+
+# Slamtec RPLIDAR (Silicon Labs CP210x USB-UART bridge)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0666", SYMLINK+="rplidar"
+
+# ESP32-S3 Native USB / CDC or STM32 ST-Link VCP for micro-ROS
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", MODE:="0666", SYMLINK+="microros_mcu"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", MODE:="0666", SYMLINK+="microros_mcu"

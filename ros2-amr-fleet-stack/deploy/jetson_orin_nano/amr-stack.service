@@ -1,0 +1,17 @@
+[Unit]
+Description=AMR Fleet Rover Stack (ROS 2 Jazzy + micro-ROS + EKF + Nav2)
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+WorkingDirectory=/opt/amr_fleet_ws
+Environment=ROBOT_NAME=amr_01
+Environment=SLAM_MODE=false
+ExecStart=/usr/bin/docker compose -f /opt/amr_fleet_ws/docker/docker-compose.yml up jetson-bringup
+ExecStop=/usr/bin/docker compose -f /opt/amr_fleet_ws/docker/docker-compose.yml stop jetson-bringup
+
+[Install]
+WantedBy=multi-user.target

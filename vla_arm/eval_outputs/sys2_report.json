@@ -1,0 +1,577 @@
+{
+  "critic_regimes": {
+    "nominal_seen": {
+      "episodes": 10,
+      "success_rate": 0.7,
+      "pickup_rate": 0.7,
+      "mean_dist_to_bin_m": 0.1116043578110614,
+      "total_retries": 0,
+      "details": [
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.007657372881617281,
+          "item_pos": [
+            0.4624442617993874,
+            -0.0012434547406045017,
+            0.005997762015867286
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "stepped_wedge",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.01931833191435073,
+          "item_pos": [
+            0.25542243445796026,
+            -0.3416338498934335,
+            0.005997743865719778
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.008374166220926868,
+          "item_pos": [
+            0.24258628258651277,
+            -0.3379647851369898,
+            0.005997949918923692
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.02913635375281937,
+          "item_pos": [
+            0.21255316733236848,
+            0.32022255214667616,
+            0.005997850523837279
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.24618589068068797,
+          "item_pos": [
+            0.23716351445724848,
+            0.07996664160975954,
+            -0.0001260867413423616
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.011550530707343798,
+          "item_pos": [
+            0.24638446347347714,
+            -0.33962566287468704,
+            0.01584509030858264
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.015979629623658825,
+          "item_pos": [
+            0.2332005753696604,
+            0.3155391429159387,
+            0.010584534438828523
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.27708343476031333,
+          "item_pos": [
+            0.24889535723832165,
+            -0.1669969064617768,
+            -0.00013030384664725417
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.011920069950079914,
+          "item_pos": [
+            0.23764529888011574,
+            -0.3416851807966678,
+            0.005987297666579639
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.48883779761881585,
+          "item_pos": [
+            0.24402347250893164,
+            -0.15882123936034553,
+            0.0014596892717526086
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "dumbbell",
+          "retries_triggered": 0
+        }
+      ]
+    },
+    "extreme_lighting_seen": {
+      "episodes": 10,
+      "success_rate": 0.8,
+      "pickup_rate": 0.8,
+      "mean_dist_to_bin_m": 0.09014681165170721,
+      "total_retries": 0,
+      "details": [
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.03450131774013738,
+          "item_pos": [
+            0.5018370990401736,
+            0.013294361606037882,
+            0.026825788498506496
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "stepped_wedge",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.021858740127407555,
+          "item_pos": [
+            0.25307205560826707,
+            -0.3475193002751797,
+            0.005998046008602648
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.006276723105280473,
+          "item_pos": [
+            0.23372335182740603,
+            -0.3300306701456569,
+            0.006817983618016243
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.029478506274656497,
+          "item_pos": [
+            0.210599696605234,
+            0.3321458081183261,
+            0.006283327929302991
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.021632615659228274,
+          "item_pos": [
+            0.48032435395750606,
+            0.019009938864184093,
+            0.03657958002180468
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.010562408841219364,
+          "item_pos": [
+            0.247755319259103,
+            -0.3371707394122542,
+            0.016475255731601923
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.006979837494035881,
+          "item_pos": [
+            0.23384507109515168,
+            0.32670834667387166,
+            0.007238352973689586
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "l_bracket",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.27688785466387705,
+          "item_pos": [
+            0.24891914669696305,
+            -0.16670375029724246,
+            -0.00020873744739998763
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.0052879209058953585,
+          "item_pos": [
+            0.242446676889852,
+            -0.3346878438224486,
+            0.005995033175569235
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "t_block",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.4880021917053342,
+          "item_pos": [
+            0.24319827074685493,
+            -0.15799171117288413,
+            0.0015287026817043907
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "dumbbell",
+          "retries_triggered": 0
+        }
+      ]
+    },
+    "extreme_lighting_unseen": {
+      "episodes": 10,
+      "success_rate": 0.5,
+      "pickup_rate": 0.5,
+      "mean_dist_to_bin_m": 0.1572752560640596,
+      "total_retries": 0,
+      "details": [
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.2585796763712759,
+          "item_pos": [
+            0.22723933413261513,
+            0.08905452341064826,
+            0.00433621692350882
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "u_clip",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.38150463835723797,
+          "item_pos": [
+            0.3307690652468921,
+            0.04054927591656731,
+            -8.134213912868685e-07
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "u_clip",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.009507284308781056,
+          "item_pos": [
+            0.23056933331604512,
+            -0.3287954333459131,
+            0.00599843178176054
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "u_clip",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.007173528512135771,
+          "item_pos": [
+            0.24696685608235652,
+            -0.32829048906345804,
+            0.0059981647709760645
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "cross_gear",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.014681420261787974,
+          "item_pos": [
+            0.22611162527323758,
+            0.32524004744222534,
+            0.006027465512194354
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "jagged_rock",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.43558667994238487,
+          "item_pos": [
+            0.2971226394341534,
+            -0.10182491800185102,
+            -2.3029335783125937e-06
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "jagged_rock",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.19353567878033892,
+          "item_pos": [
+            0.2786635089853662,
+            0.029093060464198184,
+            -0.00015976447944746695
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "cross_gear",
+          "retries_triggered": 0
+        },
+        {
+          "success": false,
+          "picked_up": false,
+          "dist_to_bin_m": 0.2128436813830444,
+          "item_pos": [
+            0.281231620292232,
+            0.09833072524491443,
+            -1.2749239442287704e-06
+          ],
+          "bin_xy": [
+            0.47,
+            0.0
+          ],
+          "target_color": "green",
+          "target_shape": "cross_gear",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.011410899818908339,
+          "item_pos": [
+            0.2376788042087565,
+            -0.31882768221111324,
+            0.0059967164647639305
+          ],
+          "bin_xy": [
+            0.24,
+            -0.33
+          ],
+          "target_color": "blue",
+          "target_shape": "jagged_rock",
+          "retries_triggered": 0
+        },
+        {
+          "success": true,
+          "picked_up": true,
+          "dist_to_bin_m": 0.04792907290470054,
+          "item_pos": [
+            0.2089092335413283,
+            0.2935231543233734,
+            0.0329977096465812
+          ],
+          "bin_xy": [
+            0.24,
+            0.33
+          ],
+          "target_color": "red",
+          "target_shape": "u_clip",
+          "retries_triggered": 0
+        }
+      ]
+    }
+  },
+  "multistep_planner": {
+    "episodes": 5,
+    "item_sort_rate": 0.2,
+    "details": [
+      {
+        "command": "sort all irregular objects into their matching bins",
+        "subgoals_planned": 2,
+        "items_sorted": 1,
+        "total_items": 2
+      },
+      {
+        "command": "pick up the red irregular item and place it in the red bin, then sort the blue part into the right bin",
+        "subgoals_planned": 2,
+        "items_sorted": 0,
+        "total_items": 2
+      },
+      {
+        "command": "sort all irregular objects into their matching bins",
+        "subgoals_planned": 2,
+        "items_sorted": 1,
+        "total_items": 2
+      },
+      {
+        "command": "pick up the red irregular item and place it in the red bin, then sort the blue part into the right bin",
+        "subgoals_planned": 2,
+        "items_sorted": 0,
+        "total_items": 2
+      },
+      {
+        "command": "sort all irregular objects into their matching bins",
+        "subgoals_planned": 2,
+        "items_sorted": 0,
+        "total_items": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+FROM osrf/ros:jazzy-desktop
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    libeigen3-dev \
+    ros-jazzy-ros2-control \
+    ros-jazzy-ros2-controllers \
+    ros-jazzy-controller-interface \
+    ros-jazzy-hardware-interface \
+    ros-jazzy-pluginlib \
+    rt-tests \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace/tactile-rt-assembly
+COPY . .
+
+# 1. Build & test core C++20 library and RT cell
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && \
+    cmake --build build -j4 && \
+    ctest --test-dir build --output-on-failure
+
+# 2. Build ROS 2 Jazzy workspace (ros2_control plugin + standalone node)
+RUN /bin/bash -c "source /opt/ros/jazzy/setup.bash && \
+    cd ros2_ws && \
+    colcon build --packages-select tactile_assembly_ros2 --cmake-args -DCMAKE_BUILD_TYPE=Release && \
+    source install/setup.bash && \
+    ros2 pkg prefix tactile_assembly_ros2 && \
+    ls -lh install/tactile_assembly_ros2/lib/libtactile_assembly_ros2.so"

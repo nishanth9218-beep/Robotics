@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="amr_slate">
+    <color rgba="0.16 0.19 0.24 1.0"/>
+  </material>
+  <material name="amr_orange">
+    <color rgba="0.95 0.45 0.10 1.0"/>
+  </material>
+  <material name="amr_rubber">
+    <color rgba="0.08 0.08 0.09 1.0"/>
+  </material>
+  <material name="amr_aluminum">
+    <color rgba="0.72 0.75 0.79 1.0"/>
+  </material>
+  <material name="amr_lidar_blue">
+    <color rgba="0.10 0.48 0.82 1.0"/>
+  </material>
+</robot>

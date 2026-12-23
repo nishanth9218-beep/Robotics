@@ -1,0 +1,36 @@
+task:
+  name: "usbc_blind_insertion_002mm"
+  control_rate_hz: 1000
+  policy_rate_hz: 50
+  max_episode_sec: 1.2
+  clearance_mm: 0.02
+  plug_width_mm: 8.34
+  plug_thickness_mm: 2.56
+  insertion_depth_mm: 6.50
+  nominal_search_radius_mm: 0.95
+  friction_dr_range: [0.15, 0.45]
+
+impedance:
+  # Diagonal Cartesian stiffness: [kx, ky, kz (N/m), krx, kry, krz (Nm/rad)]
+  stiffness_trans: [3600.0, 3600.0, 350.0]
+  stiffness_rot: [16.0, 16.0, 12.0]
+  # Virtual inertia for critical damping synthesis: D = 2 * zeta * sqrt(K * M)
+  virtual_mass_kg: [1.5, 1.5, 1.5]
+  virtual_inertia_kgm2: [0.04, 0.04, 0.04]
+  damping_ratio: 1.0
+
+safety:
+  max_force_n: 35.0
+  max_torque_nm: 3.5
+  max_wrench_rate_n_per_ms: 12.0
+  max_residual_pos_mm: 0.85
+  max_residual_rot_deg: 1.43
+  max_step_pos_mm: 0.18
+  max_step_rot_deg: 0.46
+  energy_tank_max_j: 2.0
+
+rt:
+  period_us: 1000
+  sched_priority: 90
+  cpu_core: 2
+  target_max_jitter_us: 30.0

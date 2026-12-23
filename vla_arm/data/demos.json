@@ -1,0 +1,6 @@
+{
+  "episodes_collected": 180,
+  "attempts": 207,
+  "total_steps": 9720,
+  "output_path": "vla_arm/data/demos.npz"
+}

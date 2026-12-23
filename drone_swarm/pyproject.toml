@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone-swarm"
+version = "0.1.0"
+description = "Decentralized Multi-Drone Swarm Coordination with MAVLink v2, 3D ORCA, Consensus Estimation/Tasking, and Fault Tolerance for PX4 & Gazebo"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+px4 = ["pymavlink>=2.4.41", "mavsdk>=2.9.0", "eclipse-zenoh>=1.0.0", "pyyaml>=6.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,39 @@
+# Stage 2: Domain-Adaptive Fine-Tuning for Unstructured Indian Road Scenarios
+# Targets: unmarked lanes, erratic auto-rickshaws, livestock/animals, temporary construction barriers
+training:
+  stage: idd_unstructured_finetune
+  seed: 108
+  epochs: 12
+  batch_size: 4
+  learning_rate: 1.5e-3
+  weight_decay: 1.0e-2
+  freeze_backbone_epochs: 0
+  grad_clip_norm: 3.0
+
+dataset:
+  name: idd_unstructured
+  root_dir: data/idd_3d
+  use_synthetic_fallback: true
+  synthetic_num_samples: 48
+  unstructured_augmentations:
+    erase_lane_markings_prob: 0.75
+    dust_glare_prob: 0.40
+    erratic_rickshaw_cutin_prob: 0.65
+    livestock_crossing_prob: 0.50
+    construction_barrier_prob: 0.55
+
+class_weights:
+  # Boost rare unstructured edge-case classes during fine-tuning
+  auto_rickshaw: 3.5
+  livestock_animal: 4.5
+  construction_barrier: 3.0
+  two_wheeler: 2.5
+  pedestrian: 2.5
+  unmarked_road_edge: 2.0
+  default: 1.0
+
+losses:
+  focal_weight: 1.2
+  lovasz_weight: 1.8
+  trajectory_weight: 1.2
+  focal_gamma: 2.5

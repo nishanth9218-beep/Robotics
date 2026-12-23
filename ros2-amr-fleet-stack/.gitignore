@@ -1,0 +1,32 @@
+# Build & Python
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# PlatformIO / Firmware
+firmware/microros_rover/.pio/
+firmware/microros_rover/.vscode/
+
+# Generated maps & logs (keep committed baseline warehouse_map.pgm)
+*.pgm
+!src/amr_navigation/maps/warehouse_map.pgm
+maps/*.png
+*.bag
+*.mcap
+.DS_Store
+
+# Security: never commit secrets, keys, or host-specific env files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.crt
+id_rsa*
+id_ed25519*
+secrets/

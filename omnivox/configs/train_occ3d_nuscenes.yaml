@@ -1,0 +1,22 @@
+# Stage 1: Occ3D-nuScenes Pretraining Configuration
+training:
+  stage: occ3d_nuscenes_pretrain
+  seed: 42
+  epochs: 24
+  batch_size: 4
+  learning_rate: 1.5e-3
+  weight_decay: 1.0e-2
+  grad_clip_norm: 5.0
+  amp_dtype: float16
+
+dataset:
+  name: occ3d_nuscenes
+  root_dir: data/occ3d_nuscenes
+  use_synthetic_fallback: true
+  synthetic_num_samples: 64
+
+losses:
+  focal_weight: 1.0
+  lovasz_weight: 1.5
+  trajectory_weight: 1.0
+  focal_gamma: 2.0

@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    topics:
+      navigation:
+        topic: cmd_vel_smoothed
+        timeout: 0.5
+        priority: 10
+      teleop:
+        topic: teleop/cmd_vel
+        timeout: 0.5
+        priority: 50
+      fleet_yield:
+        topic: fleet_yield_cmd
+        timeout: 0.75
+        priority: 100
